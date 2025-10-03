@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subway Surfers TG</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div id="game-container">
+        <!-- Стартовый экран -->
+        <div id="start-screen" class="screen">
+            <h1>SUBWAY SURFERS TG</h1>
+            <button id="start-btn">НАЧАТЬ ИГРУ</button>
+            <button id="shop-btn">МАГАЗИН</button>
+            <div id="score-board">
+                <p>Лучший результат: <span id="best-score">0</span></p>
+                <p>Монеты: <span id="total-coins">0</span></p>
+            </div>
+        </div>
+        
+        <!-- Игровой экран -->
+        <div id="game-screen" class="screen hidden">
+            <div id="hud">
+                <div>Очки: <span id="score">0</span></div>
+                <div>Монеты: <span id="coins">0</span></div>
+                <!-- Кнопки активации улучшений -->
+                <div id="active-upgrades">
+                    <button id="activate-shield-btn" class="upgrade-btn hidden" data-type="shield">
+                        🛡️ АКТИВИРОВАТЬ ЩИТ
+                    </button>
+                    <button id="activate-magnet-btn" class="upgrade-btn hidden" data-type="magnet">
+                        🧲 АКТИВИРОВАТЬ МАГНИТ
+                    </button>
+                </div>
+            </div>
+            <div id="game-area"></div>
+        </div>
+        
+        <!-- Экран завершения игры -->
+        <div id="game-over-screen" class="screen hidden">
+            <h2>ИГРА ОКОНЧЕНА</h2>
+            <p>Ваш результат: <span id="final-score">0</span></p>
+            <p>Собрано монет: <span id="final-coins">0</span></p>
+            <button id="restart-btn">ИГРАТЬ СНОВА</button>
+            <button id="shop-from-gameover-btn">МАГАЗИН</button>
+        </div>
+
+        <!-- Магазин -->
+        <div id="shop-screen" class="screen hidden">
+            <h2>МАГАЗИН</h2>
+            <div id="shop-items">
+                <div class="shop-item" data-item="speed">
+                    <h3>⚡ СКОРОСТЬ</h3>
+                    <p>+10% к скорости</p>
+                    <p>Цена: <span class="price">100</span> монет</p>
+                    <button class="buy-btn">КУПИТЬ</button>
+                </div>
+                <div class="shop-item" data-item="magnet">
+                    <h3>🧲 МАГНИТ</h3>
+                    <p>Авто-сбор монет</p>
+                    <p>Цена: <span class="price">200</span> монет</p>
+                    <button class="buy-btn">КУПИТЬ</button>
+                </div>
+                <div class="shop-item" data-item="shield">
+                    <h3>🛡️ ЩИТ</h3>
+                    <p>+1 защита</p>
+                    <p>Цена: <span class="price">150</span> монет</p>
+                    <button class="buy-btn">КУПИТЬ</button>
+                </div>
+            </div>
+            <button id="back-btn">НАЗАД</button>
+        </div>
+    </div>
+
+    <script src="js/phaser.min.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
